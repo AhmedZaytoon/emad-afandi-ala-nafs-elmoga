@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>على نفس الموجة — ألعاب عماد أفندي (#٠٥)</title>
+<link rel="icon" type="image/png" href="assets/logo_hamza.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --midnight:#221832; --plum:#5C3D63; --lav:#B7A4D4; --lav-soft:#E8E0F4;
+  --porcelain:#F8F4EE; --sand:#EFE5D8; --gold:#D8BE9A; --silver:#D5DCE8;
+  --rose:#7E4D6E; --twilight:#44507C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo','Tajawal',sans-serif;direction:rtl;color:var(--midnight);
+  background:radial-gradient(circle at 12% 0%, #EFE8F8 0%, var(--porcelain) 48%, #F2EAE0 100%);
+  min-height:100vh;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+.container{width:min(1180px, 92%);margin:0 auto}
+
+/* Header */
+.top-nav{
+  position:sticky;top:0;z-index:100;background:rgba(34,24,50,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(216,190,154,.3);padding:10px 0;
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav-brand{display:flex;align-items:center;gap:10px;color:var(--porcelain);text-decoration:none}
+.nav-logo{
+  width:42px;height:36px;background:var(--midnight);border:1px solid rgba(216,190,154,.65);
+  border-radius:8px;padding:4px 4px 2px;display:flex;align-items:center;justify-content:center;
+}
+.nav-logo img{width:100%;height:100%;object-fit:contain}
+.nav-links{display:flex;gap:10px;flex-wrap:wrap}
+.nav-links a{
+  color:var(--lav-soft);text-decoration:none;font-size:13px;font-weight:700;
+  padding:6px 12px;border-radius:99px;transition:.2s;
+}
+.nav-links a:hover{background:rgba(216,190,154,.18);color:var(--gold)}
+
+/* Hero + 3D Twin-Drawer Stage */
+.hero{
+  position:relative;overflow:hidden;padding:46px 0 56px;
+  background:linear-gradient(155deg, #1E142D 0%, #32224B 52%, #4B3361 100%);
+  color:var(--porcelain);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.65;
+  background-image:radial-gradient(circle at 12% 18%, rgba(216,190,154,.45) 0.55mm, transparent 0.7mm),radial-gradient(circle at 84% 22%, rgba(232,224,244,.5) 0.45mm, transparent 0.6mm),radial-gradient(circle at 72% 76%, rgba(216,190,154,.38) 0.5mm, transparent 0.65mm),radial-gradient(circle at 22% 82%, rgba(213,220,232,.45) 0.45mm, transparent 0.6mm),radial-gradient(circle at 50% 10%, rgba(255,255,255,.4) 0.35mm, transparent 0.5mm),radial-gradient(circle at 38% 64%, rgba(216,190,154,.3) 0.35mm, transparent 0.5mm);
+}
+.hero-grid{
+  position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;
+  color:var(--gold);background:rgba(216,190,154,.12);border:1px solid rgba(216,190,154,.4);
+  padding:5px 14px;border-radius:99px;margin-bottom:14px;
+}
+.hero h1{font-family:'Amiri',serif;font-size:clamp(40px, 6vw, 66px);line-height:1.05;margin-bottom:12px}
+.hero p.lead{font-size:16px;line-height:1.75;color:var(--lav-soft);max-width:520px;margin-bottom:20px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.h-pill{
+  background:rgba(255,255,255,.08);border:1px solid rgba(232,224,244,.22);
+  padding:6px 13px;border-radius:99px;font-size:12.5px;font-weight:700;color:var(--porcelain);
+}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{
+  background:linear-gradient(135deg, var(--gold), #C49E72);color:var(--midnight);
+  border:none;border-radius:99px;padding:12px 24px;font-size:15px;font-weight:800;
+  box-shadow:0 8px 24px rgba(0,0,0,.28);transition:.2s;
+}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{
+  background:transparent;color:var(--porcelain);border:1px solid rgba(216,190,154,.55);
+  border-radius:99px;padding:11px 20px;font-size:14px;font-weight:700;transition:.2s;
+}
+.btn-ghost:hover{background:rgba(216,190,154,.14)}
+
+/* 3D Twin-Drawer Box */
+.stage-3d{
+  position:relative;perspective:1200px;min-height:330px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;overflow:hidden;border-radius:20px;
+  background:radial-gradient(circle at 50% 48%, rgba(183,164,212,.18), transparent 70%);
+  padding:18px 8px;
+}
+.twin-box{
+  position:relative;width:304px;height:212px;transform-style:preserve-3d;
+  transform:rotateX(10deg) rotateY(-14deg);transition:transform .85s cubic-bezier(.22,.85,.32,1);
+}
+.twin-box.rotated{transform:rotateX(16deg) rotateY(22deg)}
+.twin-box.open-right .drawer-couples{transform:translateX(126px) translateZ(8px)}
+.twin-box.open-left .drawer-besties{transform:translateX(-126px) translateZ(8px)}
+.twin-box.open-both .drawer-couples{transform:translateX(118px) translateZ(8px)}
+.twin-box.open-both .drawer-besties{transform:translateX(-118px) translateZ(8px)}
+
+.box-sleeve{
+  position:absolute;inset:0;border-radius:10px;overflow:hidden;z-index:5;
+  transform:translateZ(26px);background:var(--midnight);
+  border:2px solid rgba(216,190,154,.75);
+  box-shadow:0 22px 44px rgba(10,4,20,.55);
+}
+.box-sleeve img.cover-img{width:100%;height:100%;object-fit:cover;object-position:center 55%;opacity:.82}
+.box-sleeve-ov{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:space-between;padding:12px 14px;text-align:center;
+  background:linear-gradient(180deg, rgba(34,24,50,.82), rgba(34,24,50,.22) 48%, rgba(34,24,50,.84));
+}
+.bs-logo{width:52px;height:44px;background:var(--midnight);border:1px solid var(--gold);border-radius:8px;padding:5px 4px 3px}
+.bs-logo img{width:100%;height:100%;object-fit:contain}
+.bs-title{font-family:'Amiri',serif;font-size:32px;font-weight:700;line-height:1;color:var(--porcelain);text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.bs-tags{width:100%;display:flex;justify-content:space-between;font-size:10.5px;font-weight:800}
+.bs-tags span{padding:3px 9px;border-radius:99px}
+.box-depth{
+  position:absolute;left:0;right:0;bottom:0;height:52px;transform-origin:bottom center;
+  transform:rotateX(-90deg) translateZ(26px);
+  background:linear-gradient(90deg, #1E2442, var(--midnight), #3A223D);
+  border:1px solid rgba(216,190,154,.45);display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:var(--gold);
+}
+.drawer{
+  position:absolute;top:7px;width:146px;height:198px;border-radius:8px;
+  transition:transform .8s cubic-bezier(.22,.9,.32,1);z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:12px 10px;text-align:center;box-shadow:0 12px 26px rgba(10,4,20,.45);
+}
+.drawer-couples{right:5px;background:linear-gradient(160deg,#5A3352,var(--rose));border:2px solid #F0CBE0;color:#fff}
+.drawer-besties{left:5px;background:linear-gradient(160deg,#2D385F,var(--twilight));border:2px solid #C3CEE8;color:#fff}
+.drawer-card-stack{
+  width:108px;height:74px;background:var(--porcelain);border-radius:7px;overflow:hidden;
+  box-shadow:0 4px 0 rgba(255,255,255,.55), 0 8px 16px rgba(0,0,0,.3);
+  border:1px solid rgba(216,190,154,.7);padding:3px;
+}
+.drawer-card-stack img{width:100%;height:100%;object-fit:contain}
+.box-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+.bc-btn{
+  background:rgba(255,255,255,.1);color:var(--porcelain);border:1px solid rgba(216,190,154,.45);
+  border-radius:99px;padding:7px 13px;font-size:12px;font-weight:700;transition:.2s;
+}
+.bc-btn:hover,.bc-btn.active{background:var(--gold);color:var(--midnight)}
+
+/* Sections */
+section.blk{padding:60px 0}
+section.alt{background:linear-gradient(180deg, #EFE9F7 0%, #F6F1FA 100%);border-top:1px solid rgba(92,61,99,.1);border-bottom:1px solid rgba(92,61,99,.1)}
+.sec-head{text-align:center;max-width:700px;margin:0 auto 30px}
+.sec-kicker{font-size:12.5px;font-weight:800;color:var(--plum);margin-bottom:6px}
+.sec-head h2{font-family:'Amiri',serif;font-size:clamp(28px,4vw,42px);color:var(--midnight);margin-bottom:8px}
+.sec-head p{font-size:14.5px;color:#5A4B66;line-height:1.7}
+
+/* Playable Sync Tester */
+.play-shell{
+  background:#fff;border:1px solid rgba(92,61,99,.18);border-radius:24px;
+  box-shadow:0 18px 46px rgba(34,24,50,.1);padding:28px;max-width:860px;margin:0 auto;
+}
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.mode-tab{
+  border:2px solid rgba(92,61,99,.2);border-radius:16px;padding:16px;background:var(--porcelain);
+  text-align:right;transition:.2s;
+}
+.mode-tab.sel-c{border-color:var(--rose);background:#F9EFF5}
+.mode-tab.sel-g{border-color:var(--twilight);background:#EDF1FA}
+.mode-tab h3{font-family:'Amiri',serif;font-size:21px;margin-bottom:4px}
+.mode-tab p{font-size:12.5px;color:#5A4B66}
+.names-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.names-row label{font-size:12px;font-weight:800;color:var(--plum);display:block;margin-bottom:4px}
+.names-row input,.names-row select{
+  width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(92,61,99,.28);
+  font-family:inherit;font-size:14px;background:#fff;color:var(--midnight);
+}
+.meter-bar-wrap{background:var(--midnight);border-radius:14px;padding:12px 16px;margin-bottom:18px;color:var(--porcelain)}
+.meter-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:8px}
+.meter-track{height:12px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.meter-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--lav),var(--gold));transition:width .55s ease}
+.play-card{
+  display:grid;grid-template-columns:1fr 220px;gap:20px;align-items:center;
+  background:var(--porcelain);border:1px solid rgba(92,61,99,.18);border-radius:18px;padding:20px;
+}
+.play-art{
+  aspect-ratio:1/1;background:#FBF9F5;border:1px solid rgba(183,164,212,.65);
+  border-radius:14px;padding:8px;display:flex;align-items:center;justify-content:center;
+}
+.play-art img{width:100%;height:100%;object-fit:contain}
+.play-q-title{font-family:'Amiri',serif;font-size:26px;margin:6px 0}
+.play-q-prompt{font-size:15px;line-height:1.65;color:#392D45;margin-bottom:14px}
+.play-opts{display:flex;flex-direction:column;gap:10px}
+.po-btn{
+  display:flex;align-items:center;gap:10px;background:#fff;border:2px solid rgba(92,61,99,.22);
+  border-radius:12px;padding:11px 14px;font-size:14px;font-weight:700;color:var(--midnight);
+  text-align:right;transition:.15s;
+}
+.po-btn:hover{border-color:var(--plum);background:var(--lav-soft)}
+.po-k{
+  width:28px;height:28px;border-radius:50%;background:var(--plum);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.privacy-box{
+  background:linear-gradient(155deg,var(--midnight),#3A2652);color:var(--porcelain);
+  border-radius:18px;padding:40px 24px;text-align:center;
+}
+.privacy-box h3{font-family:'Amiri',serif;font-size:28px;color:var(--gold);margin-bottom:8px}
+.reveal-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:18px 0}
+.rev-chip{
+  min-width:130px;background:var(--midnight);color:var(--porcelain);border-radius:16px;
+  padding:14px;border:2px solid var(--gold);text-align:center;animation:popIn .45s ease;
+}
+.rev-chip .rc-let{
+  width:46px;height:46px;margin:8px auto 6px;border-radius:50%;background:var(--plum);
+  font-family:'Amiri',serif;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+@keyframes popIn{from{transform:scale(.75) rotateY(90deg);opacity:0}to{transform:scale(1) rotateY(0);opacity:1}}
+.rev-banner{padding:12px 18px;border-radius:12px;font-weight:800;font-size:16px;text-align:center;margin-bottom:14px}
+.rev-hit{background:#E9F5EC;color:#1D5C37;border:1px solid #8EC9A3}
+.rev-miss{background:#F8ECF2;color:#7A3352;border:1px solid #D9A4BA}
+.summary-list{display:flex;flex-direction:column;gap:8px;margin:16px 0;text-align:right}
+.sum-row{background:var(--porcelain);border-radius:10px;padding:10px 14px;font-size:13px;display:flex;justify-content:space-between;gap:10px}
+
+/* Gallery */
+.filter-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:24px}
+.f-btn{
+  background:#fff;border:1px solid rgba(92,61,99,.25);border-radius:99px;
+  padding:7px 14px;font-size:12.5px;font-weight:700;color:var(--midnight);transition:.2s;
+}
+.f-btn.active{background:var(--midnight);color:var(--gold);border-color:var(--midnight)}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.gcard{
+  position:relative;perspective:1000px;height:224px;cursor:pointer;
+}
+.gcard-in{
+  position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.22,.85,.32,1);
+}
+.gcard.flipped .gcard-in{transform:rotateY(180deg)}
+.gcard-front,.gcard-back{
+  position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;overflow:hidden;
+  box-shadow:0 10px 26px rgba(34,24,50,.11);border:1px solid rgba(92,61,99,.18);
+}
+.gcard-front{background:var(--porcelain);display:flex;flex-direction:column}
+.gcf-strip{height:7px;width:100%}
+.gcf-body{flex:1;display:flex;gap:12px;padding:12px;min-height:0}
+.gcf-txt{flex:1;display:flex;flex-direction:column;min-width:0}
+.gcf-meta{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;margin-bottom:5px}
+.gcf-pill{font-weight:800;padding:2px 8px;border-radius:99px}
+.gcf-t{font-family:'Amiri',serif;font-size:18px;font-weight:700;line-height:1.15;margin-bottom:4px}
+.gcf-p{font-size:12px;line-height:1.5;color:#3E324B;margin-bottom:6px}
+.gcf-opts{display:flex;flex-direction:column;gap:4px;margin-top:auto}
+.gcf-o{font-size:10.5px;font-weight:700;background:#fff;border:1px solid rgba(92,61,99,.16);border-radius:7px;padding:3px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcf-b{margin-top:auto;font-size:11px;font-weight:700;padding:6px 8px;border-radius:8px;border-right:3px solid}
+.gcf-art-col{width:108px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.gcf-art{
+  width:108px;height:108px;background:#FBF9F5;border:1px solid rgba(183,164,212,.6);
+  border-radius:11px;padding:4px;display:flex;align-items:center;justify-content:center;margin-top:14px;
+}
+.gcf-art img{width:100%;height:100%;object-fit:contain}
+.gcf-id{font-size:10px;font-weight:700;color:#8A7A91;direction:ltr}
+.gcard-back{
+  transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--porcelain);text-align:center;gap:6px;padding:16px;
+}
+.gcard-back.c{background:linear-gradient(135deg,#3A223D,var(--rose))}
+.gcard-back.g{background:linear-gradient(135deg,#1E2442,var(--twilight))}
+.gcb-logo{width:50px;height:42px;background:var(--midnight);border:1px solid var(--gold);border-radius:8px;padding:5px 4px 3px}
+.gcb-logo img{width:100%;height:100%;object-fit:contain}
+
+/* Components showcase */
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.comp-card{
+  background:#fff;border:1px solid rgba(92,61,99,.18);border-radius:20px;padding:22px;
+  box-shadow:0 10px 28px rgba(34,24,50,.06);
+}
+.comp-card h3{font-family:'Amiri',serif;font-size:22px;margin-bottom:10px;color:var(--midnight)}
+.vw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vw-card{
+  background:var(--porcelain);border:1.5px solid var(--pc);border-radius:12px;padding:10px 6px;text-align:center;
+}
+.vw-ic{width:34px;height:34px;margin:0 auto 4px}
+.vw-nm{font-size:11px;font-weight:800;color:var(--pc);margin-bottom:5px}
+.vw-pills{display:flex;justify-content:center;gap:4px}
+.vw-pills span{
+  width:20px;height:20px;border-radius:50%;background:var(--pc);color:#fff;
+  font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;
+}
+.tw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;justify-items:center;margin-top:8px}
+.tw-tok{
+  width:72px;height:72px;border-radius:50%;border:2px solid var(--gold);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:800;
+  box-shadow:0 6px 14px rgba(34,24,50,.2);
+}
+.tw-ic{width:32px;height:32px}
+
+/* Modal */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(20,12,30,.72);z-index:200;display:none;
+  align-items:center;justify-content:center;padding:16px;
+}
+.modal-bg.open{display:flex}
+.modal-box{
+  background:var(--porcelain);border-radius:20px;max-width:560px;width:100%;padding:24px;
+  border:2px solid var(--gold);position:relative;max-height:90vh;overflow:auto;
+}
+.modal-x{position:absolute;left:14px;top:14px;background:var(--midnight);color:#fff;border:none;border-radius:50%;width:32px;height:32px;font-weight:800}
+
+/* Footer */
+footer{
+  background:var(--midnight);color:var(--lav-soft);padding:34px 0;text-align:center;
+  border-top:2px solid rgba(216,190,154,.4);
+}
+.ft-in{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ft-qr{width:88px;height:88px;background:var(--porcelain);padding:6px;border-radius:12px}
+
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);text-align:center}
+  .hero p.lead{margin:0 auto 18px}
+  .hero-meta,.hero-ctas{justify-content:center}
+  .play-card{grid-template-columns:minmax(0,1fr)}
+  .play-art{max-width:200px;margin:0 auto;width:100%}
+  .mode-tabs{grid-template-columns:minmax(0,1fr)}
+  .twin-box{transform:scale(0.84) rotateX(10deg) rotateY(-10deg)}
+  .twin-box.open-right .drawer-couples{transform:translateX(84px) translateZ(8px)}
+  .twin-box.open-left .drawer-besties{transform:translateX(-84px) translateZ(8px)}
+  .twin-box.open-both .drawer-couples{transform:translateX(76px) translateZ(8px)}
+  .twin-box.open-both .drawer-besties{transform:translateX(-76px) translateZ(8px)}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="container nav-in">
+    <a href="#" class="nav-brand">
+      <div class="nav-logo"><img src="assets/logo_hamza.png" alt="شعار عماد أفندي"></div>
+      <div>
+        <div style="font-family:'Amiri',serif;font-size:19px;font-weight:700;line-height:1;">على نفس الموجة</div>
+        <div style="font-size:10.5px;color:var(--gold);font-weight:700;">ألعاب عماد أفندي • الإصدار ٠٥</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#play">اختبار الانسجام لايف</a>
+      <a href="#gallery">كل الكروت (٥٤)</a>
+      <a href="#components">المكوّنات والتغليف</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">🌙 إصدار «ليلة قمرية ولافندر وبورسلين» • #٠٥</div>
+      <h1>على نفس الموجة</h1>
+      <p class="lead">
+        أول لعبة في سلسلة عماد أفندي بعلبة <b>درجَين متقابلين</b>: اسحب درج <b>«بين اتنين»</b> لمخطوبين وأزواج وأنتيمين، أو درج <b>«قعدة صحاب»</b> للبنات والشلّة. صوّتوا سرّاً، اكشفوا سوا، وقيسوا انسجامكم على <b>مقياس الموجة</b>!
+      </p>
+      <div class="hero-meta">
+        <span class="h-pill">٢–٦ لاعبين</span>
+        <span class="h-pill">٥٤ كارت جواش فريد</span>
+        <span class="h-pill">١٨ كارت تصويت سرّي</span>
+        <span class="h-pill">علبة درجَين ١٥٢×١٠٦×٣٦ مم</span>
+      </div>
+      <div class="hero-ctas">
+        <a href="#play" class="btn-primary" style="text-decoration:none;display:inline-block;">جرّب اختبار الانسجام لايف ✦</a>
+        <a href="#gallery" class="btn-ghost" style="text-decoration:none;display:inline-block;">تصفّح الـ ٥٤ كارت</a>
+      </div>
+    </div>
+
+    <div class="stage-3d">
+      <div class="twin-box" id="twinBox">
+        <div class="drawer drawer-couples">
+          <div style="font-size:11px;font-weight:800;color:#F8DCEB;">درج «بين اتنين» ▶</div>
+          <div class="drawer-card-stack"><img src="assets/C05.jpg" alt="نموذج بين اتنين"></div>
+          <div style="font-size:10px;opacity:.92;">٢٧ كارت • ٢ لاعبين</div>
+        </div>
+        <div class="drawer drawer-besties">
+          <div style="font-size:11px;font-weight:800;color:#D6DEF5;">◀ درج «قعدة صحاب»</div>
+          <div class="drawer-card-stack"><img src="assets/G01.jpg" alt="نموذج قعدة صحاب"></div>
+          <div style="font-size:10px;opacity:.92;">٢٧ كارت • ٣–٦ لاعبين</div>
+        </div>
+        <div class="box-sleeve">
+          <img class="cover-img" src="assets/cover_hero.jpg" alt="غلاف على نفس الموجة">
+          <div class="box-sleeve-ov">
+            <div class="bs-logo"><img src="assets/logo_hamza.png" alt="شعار عماد أفندي"></div>
+            <div>
+              <div style="font-size:9.5px;color:var(--gold);font-weight:800;margin-bottom:2px;">ليلة قمرية ولافندر</div>
+              <div class="bs-title">على نفس الموجة</div>
+              <div style="margin-top:4px;"><svg viewBox="0 0 84 16" width="78" height="11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 8c6-6 12-6 18 0s12 6 18 0 12-6 18 0 12 6 18 0 8-4 8-4" stroke="#D8BE9A" stroke-width="2" stroke-linecap="round"/><circle cx="42" cy="8" r="2.2" fill="#D8BE9A"/></svg></div>
+            </div>
+            <div class="bs-tags">
+              <span style="background:rgba(126,77,110,.9);border:1px solid #F0CBE0;">بين اتنين ▶</span>
+              <span style="background:rgba(68,80,124,.9);border:1px solid #C3CEE8;">◀ صحاب</span>
+            </div>
+          </div>
+        </div>
+        <div class="box-depth">على نفس الموجة • كافيه عماد أفندي #٠٥</div>
+      </div>
+
+      <div class="box-controls">
+        <button class="bc-btn" onclick="setBoxState('open-right', this)">افتح درج بين اتنين</button>
+        <button class="bc-btn" onclick="setBoxState('open-left', this)">افتح درج قعدة صحاب</button>
+        <button class="bc-btn" onclick="setBoxState('open-both', this)">افتح الدرجَين سوا</button>
+        <button class="bc-btn active" onclick="setBoxState('', this)">اقفل العلبة</button>
+        <button class="bc-btn" onclick="toggleBoxRotate(this)">لفّ العلبة ↻</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="blk alt" id="play">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">✦ تجربة لعب حقيقية من الموبايل</div>
+      <h2>اختبار الانسجام لايف (٥ جولات)</h2>
+      <p>اختاروا الوضع، سجّلوا الأسماء، وكل لاعب يختار سرّاً وبعدها اكشفوا النتيجة سوا وشوفوا نسبتكم ولقبكم على مقياس الموجة!</p>
+    </div>
+
+    <div class="play-shell" id="playShell"></div>
+  </div>
+</section>
+
+<section class="blk" id="gallery">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">✦ ٥٤ رسمة جواش قصصية أصلية بدون أي تكرار</div>
+      <h2>معرض الكروت الكامل</h2>
+      <p>اضغط على أي كارت عشان تقلبه وتشوف ظهر الدرج بتاعه، أو صفّي حسب الدرج ونوع الكارت.</p>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="f-btn active" data-f="all">الكل (٥٤)</button>
+      <button class="f-btn" data-f="couples">درج بين اتنين (٢٧)</button>
+      <button class="f-btn" data-f="besties">درج قعدة صحاب (٢٧)</button>
+      <button class="f-btn" data-f="sync_c">توقّع اختياري (١٥)</button>
+      <button class="f-btn" data-f="deep_c">عمق وذكريات (٧)</button>
+      <button class="f-btn" data-f="moment_c">لحظة ونس (٥)</button>
+      <button class="f-btn" data-f="sync_g">على موجة واحدة (١٥)</button>
+      <button class="f-btn" data-f="who_g">مين فينا؟ (٧)</button>
+      <button class="f-btn" data-f="cafe_g">موقف كافيه (٥)</button>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+  </div>
+</section>
+
+<section class="blk alt" id="components">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">✦ تصميم تجاري متكامل</div>
+      <h2>مكوّنات علبة «على نفس الموجة»</h2>
+      <p>كل مكوّن ليه وظيفة عملية وحجم مظبوط يدخل جوه الدرجَين بدون أي ضغط أو تزاحم.</p>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <h3>١٨ كارت تصويت سرّي (أ / ب / ج)</h3>
+        <p style="font-size:13px;color:#5A4B66;margin-bottom:12px;">٦ أطقم سماوية مميّزة لكل لاعب (مقاس ٤٤ × ٦٠ مم):</p>
+        <div class="vw-grid"><div class="vw-item"><div class="vw-card" style="--pc:#5C3D63"><div class="vw-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M40.5 11.5C30.8 14.3 24 23.2 24 33.6c0 12.7 10.3 23 23 23 2.5 0 4.9-.4 7.1-1.1-4.1 4.2-9.8 6.8-16.1 6.8C25.3 62.3 15 52 15 39.3 15 26.6 25.3 16.3 38 16.3c.8 0 1.7.1 2.5.2z" fill="#E8E0F4" stroke="#221832" stroke-width="2" stroke-linejoin="round"/><path d="M44 21l1.6 3.9 3.9 1.6-3.9 1.6L44 32l-1.6-3.9-3.9-1.6 3.9-1.6z" fill="#D8BE9A"/><circle cx="51" cy="36" r="1.8" fill="#D8BE9A"/></svg></div><div class="vw-nm">هلال</div><div class="vw-pills"><span>أ</span><span>ب</span><span>ج</span></div></div></div><div class="vw-item"><div class="vw-card" style="--pc:#7E4D6E"><div class="vw-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 8l6.2 16.8L55 31l-16.8 6.2L32 54l-6.2-16.8L9 31l16.8-6.2L32 8z" fill="#E8E0F4" stroke="#221832" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="31" r="4.5" fill="#D8BE9A"/><circle cx="17" cy="16" r="2" fill="#D8BE9A"/><circle cx="48" cy="46" r="1.8" fill="#D8BE9A"/></svg></div><div class="vw-nm">نجمة</div><div class="vw-pills"><span>أ</span><span>ب</span><span>ج</span></div></div></div><div class="vw-item"><div class="vw-card" style="--pc:#44507C"><div class="vw-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="14.5" fill="#E8E0F4" stroke="#221832" stroke-width="2"/><ellipse cx="32" cy="32" rx="26" ry="7.8" transform="rotate(-22 32 32)" stroke="#D8BE9A" stroke-width="3.2" fill="none"/><path d="M18.8 25.5C22.4 20.6 28.4 17.5 35 17.5" stroke="#D8BE9A" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><circle cx="50" cy="16" r="2" fill="#D8BE9A"/></svg></div><div class="vw-nm">كوكب</div><div class="vw-pills"><span>أ</span><span>ب</span><span>ج</span></div></div></div><div class="vw-item"><div class="vw-card" style="--pc:#5F7094"><div class="vw-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 45h29c6.1 0 11-4.5 11-10.1 0-5.1-3.9-9.3-9-10-1.4-6.9-7.5-12-14.8-12-6.6 0-12.2 4.2-14.2 10-5.6.5-10 5.1-10 10.7C10 40.3 13.6 45 18 45z" fill="#E8E0F4" stroke="#221832" stroke-width="2" stroke-linejoin="round"/><path d="M24 31c1.8-2 5-2 6.8 0M36 31c1.8-2 5-2 6.8 0" stroke="#D8BE9A" stroke-width="1.8" stroke-linecap="round"/><circle cx="22" cy="52" r="1.8" fill="#D8BE9A"/><circle cx="32" cy="54" r="2" fill="#D8BE9A"/><circle cx="42" cy="52" r="1.8" fill="#D8BE9A"/></svg></div><div class="vw-nm">سحابة</div><div class="vw-pills"><span>أ</span><span>ب</span><span>ج</span></div></div></div><div class="vw-item"><div class="vw-card" style="--pc:#8A6B52"><div class="vw-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 26h28v13c0 7.7-6.3 14-14 14s-14-6.3-14-14V26z" fill="#E8E0F4" stroke="#221832" stroke-width="2"/><path d="M43 29h4.5c4 0 7 2.8 7 6.5s-3 6.5-7 6.5H43" stroke="#221832" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="29" cy="55" rx="19" ry="3.2" fill="#D8BE9A" opacity=".85"/><path d="M22 20c0-3 2.5-3.5 2.5-6.5M29 19c0-3.5 2.5-4 2.5-7.5M36 20c0-3 2.5-3.5 2.5-6.5" stroke="#D8BE9A" stroke-width="2" stroke-linecap="round"/></svg></div><div class="vw-nm">فنجان</div><div class="vw-pills"><span>أ</span><span>ب</span><span>ج</span></div></div></div><div class="vw-item"><div class="vw-card" style="--pc:#6E5A94"><div class="vw-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 54V22" stroke="#221832" stroke-width="2.6" stroke-linecap="round"/><path d="M32 48c-6-2-10-6-11-11 6 1 10 4 11 11zM32 48c6-2 10-6 11-11-6 1-10 4-11 11z" fill="#D8BE9A" opacity=".8"/><ellipse cx="32" cy="14" rx="4.2" ry="5.5" fill="#E8E0F4" stroke="#221832" stroke-width="1.5"/><ellipse cx="25" cy="21" rx="4.5" ry="3.3" transform="rotate(-24 25 21)" fill="#E8E0F4" stroke="#221832" stroke-width="1.5"/><ellipse cx="39" cy="21" rx="4.5" ry="3.3" transform="rotate(24 39 21)" fill="#E8E0F4" stroke="#221832" stroke-width="1.5"/><ellipse cx="25" cy="29" rx="4.8" ry="3.5" transform="rotate(-20 25 29)" fill="#E8E0F4" stroke="#221832" stroke-width="1.5"/><ellipse cx="39" cy="29" rx="4.8" ry="3.5" transform="rotate(20 39 29)" fill="#E8E0F4" stroke="#221832" stroke-width="1.5"/><ellipse cx="26" cy="36.5" rx="4.2" ry="3" transform="rotate(-15 26 36.5)" fill="#E8E0F4" stroke="#221832" stroke-width="1.5"/><ellipse cx="38" cy="36.5" rx="4.2" ry="3" transform="rotate(15 38 36.5)" fill="#E8E0F4" stroke="#221832" stroke-width="1.5"/></svg></div><div class="vw-nm">لافندر</div><div class="vw-pills"><span>أ</span><span>ب</span><span>ج</span></div></div></div></div>
+      </div>
+      <div class="comp-card">
+        <h3>٦ توكنز انسجام دائرية (قطر ٣٠ مم)</h3>
+        <p style="font-size:13px;color:#5A4B66;margin-bottom:12px;">تتحرّك على مسطرة مقياس الموجة (١٤٠ × ٦٠ مم قابلة للطي):</p>
+        <div class="tw-grid"><div class="tw-tok" style="background:radial-gradient(circle at 35% 30%,#5C3D63,#221832);"><div class="tw-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M40.5 11.5C30.8 14.3 24 23.2 24 33.6c0 12.7 10.3 23 23 23 2.5 0 4.9-.4 7.1-1.1-4.1 4.2-9.8 6.8-16.1 6.8C25.3 62.3 15 52 15 39.3 15 26.6 25.3 16.3 38 16.3c.8 0 1.7.1 2.5.2z" fill="#E8E0F4" stroke="#221832" stroke-width="2" stroke-linejoin="round"/><path d="M44 21l1.6 3.9 3.9 1.6-3.9 1.6L44 32l-1.6-3.9-3.9-1.6 3.9-1.6z" fill="#D8BE9A"/><circle cx="51" cy="36" r="1.8" fill="#D8BE9A"/></svg></div><span>هلال</span></div><div class="tw-tok" style="background:radial-gradient(circle at 35% 30%,#7E4D6E,#221832);"><div class="tw-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 8l6.2 16.8L55 31l-16.8 6.2L32 54l-6.2-16.8L9 31l16.8-6.2L32 8z" fill="#E8E0F4" stroke="#221832" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="31" r="4.5" fill="#D8BE9A"/><circle cx="17" cy="16" r="2" fill="#D8BE9A"/><circle cx="48" cy="46" r="1.8" fill="#D8BE9A"/></svg></div><span>نجمة</span></div><div class="tw-tok" style="background:radial-gradient(circle at 35% 30%,#44507C,#221832);"><div class="tw-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="14.5" fill="#E8E0F4" stroke="#221832" stroke-width="2"/><ellipse cx="32" cy="32" rx="26" ry="7.8" transform="rotate(-22 32 32)" stroke="#D8BE9A" stroke-width="3.2" fill="none"/><path d="M18.8 25.5C22.4 20.6 28.4 17.5 35 17.5" stroke="#D8BE9A" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><circle cx="50" cy="16" r="2" fill="#D8BE9A"/></svg></div><span>كوكب</span></div><div class="tw-tok" style="background:radial-gradient(circle at 35% 30%,#5F7094,#221832);"><div class="tw-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 45h29c6.1 0 11-4.5 11-10.1 0-5.1-3.9-9.3-9-10-1.4-6.9-7.5-12-14.8-12-6.6 0-12.2 4.2-14.2 10-5.6.5-10 5.1-10 10.7C10 40.3 13.6 45 18 45z" fill="#E8E0F4" stroke="#221832" stroke-width="2" stroke-linejoin="round"/><path d="M24 31c1.8-2 5-2 6.8 0M36 31c1.8-2 5-2 6.8 0" stroke="#D8BE9A" stroke-width="1.8" stroke-linecap="round"/><circle cx="22" cy="52" r="1.8" fill="#D8BE9A"/><circle cx="32" cy="54" r="2" fill="#D8BE9A"/><circle cx="42" cy="52" r="1.8" fill="#D8BE9A"/></svg></div><span>سحابة</span></div><div class="tw-tok" style="background:radial-gradient(circle at 35% 30%,#8A6B52,#221832);"><div class="tw-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 26h28v13c0 7.7-6.3 14-14 14s-14-6.3-14-14V26z" fill="#E8E0F4" stroke="#221832" stroke-width="2"/><path d="M43 29h4.5c4 0 7 2.8 7 6.5s-3 6.5-7 6.5H43" stroke="#221832" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="29" cy="55" rx="19" ry="3.2" fill="#D8BE9A" opacity=".85"/><path d="M22 20c0-3 2.5-3.5 2.5-6.5M29 19c0-3.5 2.5-4 2.5-7.5M36 20c0-3 2.5-3.5 2.5-6.5" stroke="#D8BE9A" stroke-width="2" stroke-linecap="round"/></svg></div><span>فنجان</span></div><div class="tw-tok" style="background:radial-gradient(circle at 35% 30%,#6E5A94,#221832);"><div class="tw-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 54V22" stroke="#221832" stroke-width="2.6" stroke-linecap="round"/><path d="M32 48c-6-2-10-6-11-11 6 1 10 4 11 11zM32 48c6-2 10-6 11-11-6 1-10 4-11 11z" fill="#D8BE9A" opacity=".8"/><ellipse cx="32" cy="14" rx="4.2" ry="5.5" fill="#E8E0F4" stroke="#221832" stroke-width="1.5"/><ellipse cx="25" cy="21" rx="4.5" ry="3.3" transform="rotate(-24 25 21)" fill="#E8E0F4" stroke="#221832" stroke-width="1.5"/><ellipse cx="39" cy="21" rx="4.5" ry="3.3" transform="rotate(24 39 21)" fill="#E8E0F4" stroke="#221832" stroke-width="1.5"/><ellipse cx="25" cy="29" rx="4.8" ry="3.5" transform="rotate(-20 25 29)" fill="#E8E0F4" stroke="#221832" stroke-width="1.5"/><ellipse cx="39" cy="29" rx="4.8" ry="3.5" transform="rotate(20 39 29)" fill="#E8E0F4" stroke="#221832" stroke-width="1.5"/><ellipse cx="26" cy="36.5" rx="4.2" ry="3" transform="rotate(-15 26 36.5)" fill="#E8E0F4" stroke="#221832" stroke-width="1.5"/><ellipse cx="38" cy="36.5" rx="4.2" ry="3" transform="rotate(15 38 36.5)" fill="#E8E0F4" stroke="#221832" stroke-width="1.5"/></svg></div><span>لافندر</span></div></div>
+        <div style="margin-top:16px;background:var(--midnight);border-radius:12px;padding:10px;text-align:center;color:var(--gold);font-size:12px;font-weight:700;">
+          ٠ ← ٢ ← ٤ ← ٦ ← ٨ ← ١٠ (توأم روح الأفندي!)
+        </div>
+      </div>
+      <div class="comp-card">
+        <h3>مواصفات العلبة والقواعد في ٦٠ ثانية</h3>
+        <ul style="font-size:13.5px;line-height:1.9;color:#392D45;padding-right:18px;">
+          <li><b>علبة درجَين متقابلين:</b> ١٥٢ × ١٠٦ × ٣٦ مم</li>
+          <li><b>درج «بين اتنين»:</b> ٧٤ × ١٠١ × ٣٢ مم (موف وردي)</li>
+          <li><b>درج «قعدة صحاب»:</b> ٧٤ × ١٠١ × ٣٢ مم (أزرق ليلي)</li>
+          <li><b>٥٤ كارت بوستكارد أفقي:</b> ٩٠ × ٦٢ مم + ٣ مم bleed</li>
+          <li><b>كتيّب طي ٣ أجزاء:</b> ٢١٠ × ٩٦ مم + سجلّ ذكريات</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container ft-in">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="nav-logo"><img src="assets/logo_hamza.png" alt="شعار عماد أفندي"></div>
+      <div style="text-align:right;">
+        <div style="font-family:'Amiri',serif;font-size:20px;color:var(--porcelain);font-weight:700;">كافيه عماد أفندي — كفر الشيخ</div>
+        <div style="font-size:12px;color:var(--gold);">سلسلة ألعاب الأفندي • منتج أصلي ١٠٠%</div>
+      </div>
+    </div>
+    <img class="ft-qr" src="assets/qr_dark.svg" alt="QR منيو عماد أفندي">
+    <div style="font-size:12px;color:var(--silver);">© ٢٠٢٦ جميع الحقوق محفوظة لكافيه عماد أفندي — الإصدار رقم ٠٥ «على نفس الموجة»</div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="cardModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <button class="modal-x" onclick="document.getElementById('cardModal').classList.remove('open')">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const CARDS = [{"id": "C01", "drawer": "couples", "cat": "sync_c", "catLabel": "توقّع اختياري", "title": "خروجة الخميس المثالية", "prompt": "لو عندنا ليلة فاضية تماماً يوم الخميس، التاني هيختار إيه؟", "art": "assets/C01.jpg", "opts": {"أ": "قعدة هادية على الكورنيش", "ب": "سهرة كافيه ولعبة ودردشة", "ج": "فيلم وأكل في البيت"}}, {"id": "C02", "drawer": "couples", "cat": "sync_c", "catLabel": "توقّع اختياري", "title": "أول مشروب يعدّل المزاج", "prompt": "لما اليوم يكون تقيل ومحتاج فصلة، إيه اللي بيروّقه فعلاً؟", "art": "assets/C02.jpg", "opts": {"أ": "قهوة تركي سادة أو مظبوط", "ب": "آيس لاتيه أو موكا حلوة", "ج": "شاي بالنعناع في كوباية دافية"}}, {"id": "C03", "drawer": "couples", "cat": "sync_c", "catLabel": "توقّع اختياري", "title": "المزاج في السفر", "prompt": "لو حجزنا سفرة مفاجئة 3 أيام، التاني هيميل لأي جو؟", "art": "assets/C03.jpg", "opts": {"أ": "بحر وهدوء ومشي على الرمل", "ب": "مدينة جديدة ومقاهي وتمشية", "ج": "طبيعة وخضرة وصحو بدري"}}, {"id": "C04", "drawer": "couples", "cat": "sync_c", "catLabel": "توقّع اختياري", "title": "ساعة الاعتراض اللطيف", "prompt": "لو في خلاف بسيط، إيه أسرع طريقة تصفّي الجو عند التاني؟", "art": "assets/C04.jpg", "opts": {"أ": "هدوء نص ساعة وبعدها كلام", "ب": "نقعد نتكلم فوراً ونحسمها", "ج": "نكتة خفيفة واعتذار صادق"}}, {"id": "C05", "drawer": "couples", "cat": "sync_c", "catLabel": "توقّع اختياري", "title": "التعبير عن الاهتمام", "prompt": "أكتر حاجة بتفرّح قلب التاني وتوصّله إنك فاهمه؟", "art": "assets/C05.jpg", "opts": {"أ": "كلام حلو وتشجيع واضح", "ب": "تصرّف عملي يشيل عنه همّ", "ج": "وقت كامل من غير موبايلات"}}, {"id": "C06", "drawer": "couples", "cat": "sync_c", "catLabel": "توقّع اختياري", "title": "أكل آخر الليل", "prompt": "الساعة 11 بالليل والجوع كبس فجأة، اختيار التاني هيكون إيه؟", "art": "assets/C06.jpg", "opts": {"أ": "بيتزا أو برجر وسريعة", "ب": "ساندوتش بيتي وشاي", "ج": "حاجة حلوة وكنافة أو وافل"}}, {"id": "C07", "drawer": "couples", "cat": "sync_c", "catLabel": "توقّع اختياري", "title": "ستايل التصوير في الخروجة", "prompt": "لما نروح مكان حلو زي قعدة عماد أفندي، التاني بيتعامل إزاي مع الصور؟", "art": "assets/C07.jpg", "opts": {"أ": "صورة واحدة سريعة وخلاص", "ب": "صور للمكان والمشروبات بس", "ج": "لازم سيشن لطيف للذكرى"}}, {"id": "C08", "drawer": "couples", "cat": "sync_c", "catLabel": "توقّع اختياري", "title": "أكتر فصل قريب للقلب", "prompt": "الجو المثالي اللي بيخلّي مزاج التاني في السما؟", "art": "assets/C08.jpg", "opts": {"أ": "شتاء ومطر وبطانية", "ب": "خريف وهوا لطيف آخر النهار", "ج": "صيف وبحر وليالي طويلة"}}, {"id": "C09", "drawer": "couples", "cat": "sync_c", "catLabel": "توقّع اختياري", "title": "هدية على مقاس القلب", "prompt": "لو هتجيبلُه هدية من غير مناسبة، هيتبسط بأيه أكتر؟", "art": "assets/C09.jpg", "opts": {"أ": "ورد أو رسالة بخط الإيد", "ب": "حاجة عملية كان نفسه فيها", "ج": "مفاجأة خروجة أو تجربة جديدة"}}, {"id": "C10", "drawer": "couples", "cat": "sync_c", "catLabel": "توقّع اختياري", "title": "مود الصبح بدري", "prompt": "التاني لما يصحى الصبح بدري، بيبقى عامل إزاي أول نص ساعة؟", "art": "assets/C10.jpg", "opts": {"أ": "نشيط وجاهز للكلام فوراً", "ب": "هادي ومحتاج قهوته الأول", "ج": "لسه بيفاصل في 5 دقايق كمان"}}, {"id": "C11", "drawer": "couples", "cat": "sync_c", "catLabel": "توقّع اختياري", "title": "الاختيار في السينما أو السهرة", "prompt": "لو التاني هو اللي ماسك الريموت الليلة، هيشغّل إيه؟", "art": "assets/C11.jpg", "opts": {"أ": "كوميدي خفيف يضحّكنا", "ب": "دراما أو قصة إنسانية دافية", "ج": "غموض وتشويق نكمّله سوا"}}, {"id": "C12", "drawer": "couples", "cat": "sync_c", "catLabel": "توقّع اختياري", "title": "الرسالة اللي تفرّح اليوم", "prompt": "إيه الرسالة العشوائية في نص اليوم اللي بتخلّيه يبتسم فوراً؟", "art": "assets/C12.jpg", "opts": {"أ": "«فكرت فيك لما شفت ده»", "ب": "«عامل إيه النهارده طمّنّي»", "ج": "«النهارده هنخرج بالليل!»"}}, {"id": "C13", "drawer": "couples", "cat": "sync_c", "catLabel": "توقّع اختياري", "title": "حلم البيت الهادي", "prompt": "أهم ركن في بيت المستقبل بالنسبة للتاني هو إيه؟", "art": "assets/C13.jpg", "opts": {"أ": "بلكونة أو روف للقهوة والسهر", "ب": "ركن قراءة وكنبة مريحة", "ج": "مطبخ كبير وواسع للّمة"}}, {"id": "C14", "drawer": "couples", "cat": "sync_c", "catLabel": "توقّع اختياري", "title": "قانون الترتيب في الخروجات", "prompt": "في المواعيد والتخطيط للخروجات، التاني من أنهي مدرسة؟", "art": "assets/C14.jpg", "opts": {"أ": "كل حاجة بميعاد وخطة واضحة", "ب": "خطوط عامة والباقي حسب المود", "ج": "عفوية تامة.. اللي ييجي حلو"}}, {"id": "C15", "drawer": "couples", "cat": "sync_c", "catLabel": "توقّع اختياري", "title": "تردد آخر السهرة", "prompt": "الوقت جري في الكافيه والساعة عدّت ١١، التاني هيفضّل إيه؟", "art": "assets/C15.jpg", "opts": {"أ": "نمشي دقيقتين في الهوا البارد", "ب": "نطلب حاجة دافية ونمدّ شوية", "ج": "نروّح ونكمّل كلام في التليفون"}}, {"id": "C16", "drawer": "couples", "cat": "deep_c", "catLabel": "عمق وذكريات", "title": "أول تفاصيل لفتت نظرك", "prompt": "إيه التفصيلة الصغيرة اللي في التاني وخدّت بالك منها بدري ولسه بتحبّها لحد النهارده؟", "art": "assets/C16.jpg", "bonus": "نقطة انسجام: لو التاني خَمّن صح هيقصد إيه!"}, {"id": "C17", "drawer": "couples", "cat": "deep_c", "catLabel": "عمق وذكريات", "title": "ذكرى متتبادلش بفلوس", "prompt": "أكتر يوم أو قعدة عدّت علينا سوا وحسّيت إن قلبك فيها كان مرتاح أوي؟", "art": "assets/C17.jpg", "bonus": "احكي لحظة واحدة بالذات لسه محفورة في بالك."}, {"id": "C18", "drawer": "couples", "cat": "deep_c", "catLabel": "عمق وذكريات", "title": "كلمة محتاجة تتقال", "prompt": "إيه الحاجة اللي التاني بيعملها كتير ومحتاج يسمع منك النهارده «شكراً عليها» بجد؟", "art": "assets/C18.jpg", "bonus": "قولها وإنت باصص له من غير ما تختصر."}, {"id": "C19", "drawer": "couples", "cat": "deep_c", "catLabel": "عمق وذكريات", "title": "أمانك في القعدة", "prompt": "إمتى بتحس إنك تقدر تتكلم مع التاني بطبيعتك ١٠٠% من غير أي حسابات؟", "art": "assets/C19.jpg", "bonus": "شارك موقف صغير أثبت لك ده."}, {"id": "C20", "drawer": "couples", "cat": "deep_c", "catLabel": "عمق وذكريات", "title": "حلم مستني دوره", "prompt": "لو هنحقّق حلم واحد سوا السنة الجاية، تتمنى يكون إيه وليه؟", "art": "assets/C20.jpg", "bonus": "اتفقوا على أول خطوة صغيرة تحقّقوه بيها."}, {"id": "C21", "drawer": "couples", "cat": "deep_c", "catLabel": "عمق وذكريات", "title": "درس اتعلّمناه سوا", "prompt": "إيه العادة أو الصفة الحلوة اللي حسّيت إنك اكتسبتها أو طوّرتها بوجود التاني في حياتك؟", "art": "assets/C21.jpg", "bonus": "التاني يقولك هو كمان لاحظ فيك إيه."}, {"id": "C22", "drawer": "couples", "cat": "deep_c", "catLabel": "عمق وذكريات", "title": "تمنّي ليك بعد 5 سنين", "prompt": "غمّض عينك وتخيّلنا بعد 5 سنين... إيه أكتر منظر تتمنى نشوفه وإحنا بنشرب قهوتنا سوا؟", "art": "assets/C22.jpg", "bonus": "رسالة قصيرة تحتفظوا بيها في سجلّ الموجة."}, {"id": "C23", "drawer": "couples", "cat": "moment_c", "catLabel": "لحظة ونس", "title": "٣ مجاملات من القلب", "prompt": "قول للتاني ٣ حاجات حقيقية بتحبّها فيه: واحدة في شخصيته، وواحدة في ذوقه، وواحدة في ضحكته.", "art": "assets/C23.jpg", "bonus": "ممنوع الكلام العام — لازم تفاصيل!"}, {"id": "C24", "drawer": "couples", "cat": "moment_c", "catLabel": "لحظة ونس", "title": "توصيف في ٣ كلمات", "prompt": "لو هتوصف التاني كأنه مشروب أو جو في كافيه عماد أفندي، هتوصفه إزاي؟", "art": "assets/C24.jpg", "bonus": "بدّلوا الدور بعد ما تضحكوا على الوصف."}, {"id": "C25", "drawer": "couples", "cat": "moment_c", "catLabel": "لحظة ونس", "title": "وعد الخروجة الجاية", "prompt": "التاني ليه عندك طلب واحد لطيف يتنفّذ في الخروجة الجاية (أكلة، مشوار، أو تمشية رايقة).", "art": "assets/C25.jpg", "bonus": "اكتبوا الوعد في نوتة الموبايل مع التاريخ!"}, {"id": "C26", "drawer": "couples", "cat": "moment_c", "catLabel": "لحظة ونس", "title": "أغنية بتفكّرك بيه", "prompt": "سمّع التاني جزء من أغنية أو دندن لحن أول ما بتسمعه بتفتكره فوراً، واحكيلُه ليه.", "art": "assets/C26.jpg", "bonus": "لو عرف السبب قبل ما تحكيه = +١ انسجام!"}, {"id": "C27", "drawer": "couples", "cat": "moment_c", "catLabel": "لحظة ونس", "title": "رسالة في ظرف", "prompt": "اكتب للتاني جملة واحدة بس في رسالة (أو نوتة) مَيفتحهاش إلا لما يرجع البيت النهارده.", "art": "assets/C27.jpg", "bonus": "أحلى ختام لقعدة «بين اتنين»."}, {"id": "G01", "drawer": "besties", "cat": "sync_g", "catLabel": "على موجة واحدة", "title": "مأساة المنيو", "prompt": "لما الشلّة تقعد في عماد أفندي والويتر يقف، الترتيب المعتاد بيحصل إيه؟", "art": "assets/G01.jpg", "opts": {"أ": "نطلب نفس المشروب المعتاد", "ب": "نخترع طلب جديد وندوّق بعض", "ج": "«شوية وهنختار.. هات مية الأول»"}}, {"id": "G02", "drawer": "besties", "cat": "sync_g", "catLabel": "على موجة واحدة", "title": "جروب الواتساب ساعة السهر", "prompt": "الساعة ١٢ بالليل وفجأة الجروب اشتعل! ده غالباً بسبب إيه؟", "art": "assets/G02.jpg", "opts": {"أ": "حكاية جديدة بفويس 4 دقايق", "ب": "خطة خروجة بكره اللي مش هتكمل", "ج": "ميمز وضحك من غير سبب"}}, {"id": "G03", "drawer": "besties", "cat": "sync_g", "catLabel": "على موجة واحدة", "title": "تصوير الصحاب الحقيقي", "prompt": "الشلّة بتعتمد أنهي قاعدة لما ييجي وقت الصورة الجماعية؟", "art": "assets/G03.jpg", "opts": {"أ": "صورة واحدة سريعة قبل ما يبرد الأكل", "ب": "٢٠ صورة لحد ما كلنا نطلع حلوين", "ج": "واحدة بس هي المصوّرة الرسمية"}}, {"id": "G04", "drawer": "besties", "cat": "sync_g", "catLabel": "على موجة واحدة", "title": "فكرة السفر المفاجئ", "prompt": "لو قلنا «هنسافر إسكندرية بكرة الصبح»، إيه الرد الغالب في الشلّة؟", "art": "assets/G04.jpg", "opts": {"أ": "الشنطة جاهزة من إمبارح أصلاً!", "ب": "هنوافق ونلغي نص الخطط بالليل", "ج": "لازم جدول منظم وميزانية الأول"}}, {"id": "G05", "drawer": "besties", "cat": "sync_g", "catLabel": "على موجة واحدة", "title": "دقيقتين بس!", "prompt": "لما حد في الشلّة يبعت «أنا قدام الباب خلاص»، الواقع بيقول إيه؟", "art": "assets/G05.jpg", "opts": {"أ": "في الشارع فعلاً وهتدخل", "ب": "لسه بتركب في أول الطريق", "ج": "بتختار الطرحة أو الشوز لسه"}}, {"id": "G06", "drawer": "besties", "cat": "sync_g", "catLabel": "على موجة واحدة", "title": "دور الفلوس والحساب", "prompt": "لما ينزل الحساب على الترابيزة، إيه أسلوب الشلّة الرسمي؟", "art": "assets/G06.jpg", "opts": {"أ": "كل واحدة تدفع اللي طلبته بالظبط", "ب": "نقسّم الفاتورة بالتساوي ورايقين", "ج": "واحدة تحاسب وتعمل إنستاباي بعدين"}}, {"id": "G07", "drawer": "besties", "cat": "sync_g", "catLabel": "على موجة واحدة", "title": "أجواء البلاي ليست", "prompt": "إنتوا راكبين سوا أو قاعدين في الكافيه، أي مود بيجمعكم؟", "art": "assets/G07.jpg", "opts": {"أ": "فيروز وكلاسيكيات رايقة", "ب": "أغاني مبهجة وحماس وفرفشة", "ج": "نغمة هادية بس عشان الكلام يحلو"}}, {"id": "G08", "drawer": "besties", "cat": "sync_g", "catLabel": "على موجة واحدة", "title": "الشوبينج الجماعي", "prompt": "لما ننزل نشتري حاجة واحدة محددة بس، بنرجع بإيه؟", "art": "assets/G08.jpg", "opts": {"أ": "الحاجة اللي نزلنا عشانها فعلاً", "ب": "كل حاجة إلا الحاجة المطلوبة", "ج": "قعدنا في كافيه ونسينا الشوبينج"}}, {"id": "G09", "drawer": "besties", "cat": "sync_g", "catLabel": "على موجة واحدة", "title": "نصيحة الصحاب", "prompt": "لما واحدة تحكي موقف وتحسّوا إنها محتاجة رأي صريح، الشلّة بتعمل إيه؟", "art": "assets/G09.jpg", "opts": {"أ": "ندّيها الحق في وشها بحُب", "ب": "نطبطب الأول وبعدين نناقشها", "ج": "نحلّل الموقف كأننا محققين"}}, {"id": "G10", "drawer": "besties", "cat": "sync_g", "catLabel": "على موجة واحدة", "title": "موضة الخروجة", "prompt": "الدريس كود لو اتفقنا نلبس متناسق، مين اللي بيلتزم؟", "art": "assets/G10.jpg", "opts": {"أ": "الكل بيلتزم كأننا فرقة", "ب": "نصنا بيلتزم والنص «ماشفتش المسج»", "ج": "كلنا في الآخر بنلبس أسود أو بيج"}}, {"id": "G11", "drawer": "besties", "cat": "sync_g", "catLabel": "على موجة واحدة", "title": "أكل الشلّة المعتمد", "prompt": "لو جعانين جداً والوقت متأخر، الشلّة هتتفق على إيه؟", "art": "assets/G11.jpg", "opts": {"أ": "كريب أو بيتزا من مكاننا المعتاد", "ب": "سوشي أو أكلة شيك نستمتع بيها", "ج": "بطاطس وحلويات وكلنا نقسم سوا"}}, {"id": "G12", "drawer": "besties", "cat": "sync_g", "catLabel": "على موجة واحدة", "title": "لغة العيون في القعدة", "prompt": "لما يحصل موقف غريب حوالينا في الكافيه، رد فعل الشلّة التلقائي؟", "art": "assets/G12.jpg", "opts": {"أ": "بصّة واحدة ونفهم بعض من غير صوت", "ب": "كتم ضحك فاشل جداً يفضحنا", "ج": "تغيير الموضوع لحد ما الموقف يعدّي"}}, {"id": "G13", "drawer": "besties", "cat": "sync_g", "catLabel": "على موجة واحدة", "title": "قاعدة الحلو مع القهوة", "prompt": "لما واحدة تقول «أنا عاملة دايت، مش هاكل حلو»، بيحصل إيه؟", "art": "assets/G13.jpg", "opts": {"أ": "بتاخد «معلقة واحدة بس».. وتكمّل الطبق", "ب": "بتصمد وتطلب شاي أخضر فعلاً", "ج": "بتقنعنا كلنا نلغي الدايت النهارده"}}, {"id": "G14", "drawer": "besties", "cat": "sync_g", "catLabel": "على موجة واحدة", "title": "قوة الويك إند", "prompt": "أحلى طريقة نقضّي بيها يوم الجمعة بعد أسبوع ضغط طويل؟", "art": "assets/G14.jpg", "opts": {"أ": "فطار برة وقهوة في مكان رايق", "ب": "لمة في البيت وضحك لآخر الليل", "ج": "تمشية وقت الغروب وكوباية سخنة"}}, {"id": "G15", "drawer": "besties", "cat": "sync_g", "catLabel": "على موجة واحدة", "title": "معنى الصحوبية الحقيقية", "prompt": "إيه العلامة اللي تثبت إن الشلّة دي فعلاً «على نفس الموجة»؟", "art": "assets/G15.jpg", "opts": {"أ": "نغيب فترة ونرجع كأننا كنا سوا إمبارح", "ب": "نكمل جمل بعض من غير تفكير", "ج": "مفيش إحراج ولا مجاملة مصطنعة بينا"}}, {"id": "G16", "drawer": "besties", "cat": "who_g", "catLabel": "مين فينا؟", "title": "مديرة الأزمات والمفاجآت", "prompt": "لو حصل موقف طارئ أو خطة باظت في آخر لحظة، مين فينا اللي بتنقذ اليوم بهدوء؟", "art": "assets/G16.jpg", "bonus": "على العدّ ١-٢-٣ الكل يشاور في نفس الثانية!"}, {"id": "G17", "drawer": "besties", "cat": "who_g", "catLabel": "مين فينا؟", "title": "دليل كفر الشيخ المعتمد", "prompt": "مين فينا اللي دايماً عارفة أحلى كافيه جديد، وأجدع مطعم، وأقصر طريق؟", "art": "assets/G17.jpg", "bonus": "اللي تكسب التصويت تاخد لقب «جي بي إس الشلّة»."}, {"id": "G18", "drawer": "besties", "cat": "who_g", "catLabel": "مين فينا؟", "title": "صاحبة أطول فويس نوت", "prompt": "مين فينا اللي بتبدأ الفويس بـ «هختصرلك بسرعة» وبيطلع بودكاست 6 دقايق؟", "art": "assets/G18.jpg", "bonus": "احكي جملتها المشهورة أول ما تبدأ التسجيل!"}, {"id": "G19", "drawer": "besties", "cat": "who_g", "catLabel": "مين فينا؟", "title": "اللي قلبها أبيض بسرعة", "prompt": "مين فينا اللي مستحيل تعرف تزعل من حد أكتر من عشر دقايق وتلاقيها بقت بتضحك؟", "art": "assets/G19.jpg", "bonus": "قولولها حاجة لطيفة بتفكّركم بجدعنتها."}, {"id": "G20", "drawer": "besties", "cat": "who_g", "catLabel": "مين فينا؟", "title": "خبيرة الهدايا والذوق", "prompt": "لو محتارين نجيب هدية لحد ومحتاجين لمسة ذوق مضمونة، هنلجأ لمين فينا؟", "art": "assets/G20.jpg", "bonus": "اللي تكسب تقول سرّ واحد في اختيار الهدية الصح."}, {"id": "G21", "drawer": "besties", "cat": "who_g", "catLabel": "مين فينا؟", "title": "بطلة «نسيت أنا فين»", "prompt": "مين فينا اللي بتدخل القعدة وتنسى الوقت تماماً، وممكن تسرح في نص القصة اللطيفة؟", "art": "assets/G21.jpg", "bonus": "كلنا بنحبّها كده برضه!"}, {"id": "G22", "drawer": "besties", "cat": "who_g", "catLabel": "مين فينا؟", "title": "أمّ النصايح الغالية", "prompt": "مين فينا اللي لما تنطق جملة واحدة وسط القعدة الكل يسكت ويقول «أيوه والله صح!»؟", "art": "assets/G22.jpg", "bonus": "اشكروها على آخر نصيحة فرقت معاكم."}, {"id": "G23", "drawer": "besties", "cat": "cafe_g", "catLabel": "موقف كافيه", "title": "سمّي القعدة دي فيلم", "prompt": "لو قعدتنا النهارده في عماد أفندي كانت اسم فيلم مصري جديد، كل واحدة تقترح اسم في ٥ ثواني!", "art": "assets/G23.jpg", "bonus": "أكتر اسم يضحّك الترابيزة يكسب نقطة موجة."}, {"id": "G24", "drawer": "besties", "cat": "cafe_g", "catLabel": "موقف كافيه", "title": "مدح على الهوا", "prompt": "كل واحدة في الدور تقول للّي على يمينها ميزة واحدة حقيقية تتمنّى تتعلّمها منها.", "art": "assets/G24.jpg", "bonus": "بلا تسرّع ولا ضحك مجاملة — كلام صافي."}, {"id": "G25", "drawer": "besties", "cat": "cafe_g", "catLabel": "موقف كافيه", "title": "أجمل لقطة من السنة", "prompt": "في ٢٠ ثانية لكل واحدة: إيه أحلى صدفة أو موقف حلو فاجئك السنة دي ولسه مبتسمة بسببه؟", "art": "assets/G25.jpg", "bonus": "أحلى دقيقتين طاقة إيجابية على الترابيزة."}, {"id": "G26", "drawer": "besties", "cat": "cafe_g", "catLabel": "موقف كافيه", "title": "تخيّل نفسك بعد ١٠ سنين", "prompt": "كل واحدة توصف المكان والمشروب اللي نفسنا نكون قاعدين نشربه سوا بعد ١٠ سنين من النهارده.", "art": "assets/G26.jpg", "bonus": "صوّروا صورة للترابيزة دلوقتي عشان الذكرى!"}, {"id": "G27", "drawer": "besties", "cat": "cafe_g", "catLabel": "موقف كافيه", "title": "طلب المشروب المفاجئ", "prompt": "كل واحدة تخمّن المشروب اللي اللي جنبها نفسها تجرّبه من المنيو بس عمرها ما طلبته!", "art": "assets/G27.jpg", "bonus": "لو أصابت بالظبط، التردد وصل ١٠/١٠!"}];
+const CAT_STYLES = {"sync_c": {"bg": "#F3E8F0", "ink": "#7E4D6E", "badge": "#7E4D6E"}, "deep_c": {"bg": "#EEE9F6", "ink": "#5C3D63", "badge": "#5C3D63"}, "moment_c": {"bg": "#F7EFE3", "ink": "#8A6240", "badge": "#9C734B"}, "sync_g": {"bg": "#E9ECF6", "ink": "#3B4A78", "badge": "#44507C"}, "who_g": {"bg": "#ECE7F5", "ink": "#5A4485", "badge": "#6E5A94"}, "cafe_g": {"bg": "#F6EFE4", "ink": "#7B5B3E", "badge": "#8E6B4A"}};
+const WAVE_TITLES = [{"lo": 0, "hi": 2, "title": "لسه بنظبط الإشارة", "desc": "بداية لطيفة! القعدة دي محتاجة فنجان تاني عشان التردد يصفى."}, {"lo": 3, "hi": 4, "title": "موجة دافية ورايقة", "desc": "في كيميا حلوة بينكم... فاضل كام سهرة وتبقوا فاهمين بعض قبل ما تتكلموا."}, {"lo": 5, "hi": 6, "title": "فاهمين بعض من نظرة", "desc": "ترددكم عالي ورايق! التفاصيل الصغيرة بينكم مش بتعدّي بالساهل."}, {"lo": 7, "hi": 8, "title": "على نفس الموجة بالملّي!", "desc": "انسجام يفرّح القلب — قعدتكم دي من النوع اللي الوقت بيجري فيها من غير ما تحسّوا."}, {"lo": 9, "hi": 10, "title": "توأم روح الأفندي", "desc": "أعلى تردد في كفر الشيخ! إنتوا فعلاً حافظين تفاصيل بعض كأنكم كتاب مفتوح."}];
+const AR_NUM = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+// --- 3D Twin-Drawer Box Controls ---
+function setBoxState(cls, btn) {
+  const box = document.getElementById('twinBox');
+  const isRot = box.classList.contains('rotated');
+  box.className = 'twin-box' + (cls ? ' ' + cls : '') + (isRot ? ' rotated' : '');
+  document.querySelectorAll('.bc-btn').forEach(b => {
+    if (!b.textContent.includes('لفّ')) b.classList.remove('active');
+  });
+  if (btn) btn.classList.add('active');
+}
+function toggleBoxRotate(btn) {
+  const box = document.getElementById('twinBox');
+  box.classList.toggle('rotated');
+  btn.classList.toggle('active');
+}
+
+// --- Gallery Rendering & Filter ---
+function cardFrontHTML(c) {
+  const st = CAT_STYLES[c.cat];
+  const opts = c.opts
+    ? `<div class="gcf-opts">${['أ','ب','ج'].map(k => `<div class="gcf-o"><b style="color:${st.badge}">${k}:</b> ${c.opts[k]}</div>`).join('')}</div>`
+    : `<div class="gcf-b" style="background:${st.bg};border-color:${st.badge};color:${st.ink}">✦ ${c.bonus}</div>`;
+  return `
+    <div class="gcard-front">
+      <div class="gcf-strip" style="background:${st.badge}"></div>
+      <div class="gcf-body">
+        <div class="gcf-txt">
+          <div class="gcf-meta">
+            <span class="gcf-pill" style="background:${st.bg};color:${st.ink}">${c.catLabel}</span>
+            <span style="color:#7B6B82;font-weight:700">${c.drawer==='couples'?'بين اتنين':'قعدة صحاب'}</span>
+          </div>
+          <div class="gcf-t">${c.title}</div>
+          <div class="gcf-p">${c.prompt}</div>
+          ${opts}
+        </div>
+        <div class="gcf-art-col">
+          <div class="gcf-art"><img src="${c.art}" alt="${c.title}"></div>
+          <div class="gcf-id">${c.id}</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderGallery(filter) {
+  const list = filter === 'all' ? CARDS : CARDS.filter(c => c.drawer === filter || c.cat === filter);
+  const grid = document.getElementById('cardsGrid');
+  grid.innerHTML = list.map(c => `
+    <div class="gcard" onclick="this.classList.toggle('flipped')" ondblclick="openModal('${c.id}')">
+      <div class="gcard-in">
+        ${cardFrontHTML(c)}
+        <div class="gcard-back ${c.drawer==='couples'?'c':'g'}">
+          <div class="gcb-logo"><img src="assets/logo_hamza.png" alt="شعار عماد أفندي"></div>
+          <div style="font-family:'Amiri',serif;font-size:24px;font-weight:700">${c.drawer==='couples'?'بين اتنين':'قعدة صحاب'}</div>
+          <div style="font-size:12px;color:#E8E0F4">على نفس الموجة • كارت ${c.id}</div>
+          <div style="font-size:11px;color:#D8BE9A;margin-top:4px">اضغط للعودة لوجه الكارت</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+function openModal(id) {
+  const c = CARDS.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById('modalBody').innerHTML = `
+    <div style="text-align:center;margin-bottom:12px">
+      <img src="${c.art}" alt="${c.title}" style="width:160px;height:160px;object-fit:contain;margin:0 auto;border-radius:14px;background:#fff;padding:6px">
+      <h3 style="font-family:'Amiri',serif;font-size:26px;margin-top:8px">${c.title}</h3>
+      <p style="font-size:15px;color:#392D45;margin-top:6px">${c.prompt}</p>
+    </div>
+    ${c.opts ? ['أ','ب','ج'].map(k=>`<div style="background:#fff;padding:10px 14px;border-radius:10px;margin-bottom:6px;border:1px solid #DDD3E8"><b>${k}:</b> ${c.opts[k]}</div>`).join('') : `<div style="background:#EFE9F7;padding:12px;border-radius:10px;font-weight:700">✦ ${c.bonus}</div>`}
+  `;
+  document.getElementById('cardModal').classList.add('open');
+}
+
+document.querySelectorAll('.f-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGallery(btn.dataset.f);
+  });
+});
+renderGallery('all');
+
+// --- PLAYABLE «اختبار الانسجام لايف» (5-Round Interactive Game) ---
+let game = {
+  step: 'setup', // setup | pick | privacy | reveal | summary
+  mode: 'couples',
+  players: ['طرف ١', 'طرف ٢'],
+  count: 2,
+  deck: [],
+  round: 0,
+  pickerIdx: 0,
+  picks: {},
+  score: 0,
+  history: [],
+};
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderPlay() {
+  const el = document.getElementById('playShell');
+  if (game.step === 'setup') {
+    const namesInputs = Array.from({length: game.count}, (_, i) => `
+      <div>
+        <label>اسم اللاعب ${AR_NUM(i+1)}</label>
+        <input id="pname_${i}" value="${game.players[i] || ('لاعب ' + AR_NUM(i+1))}" maxlength="18">
+      </div>
+    `).join('');
+    el.innerHTML = `
+      <div class="mode-tabs">
+        <button class="mode-tab ${game.mode==='couples'?'sel-c':''}" onclick="setPlayMode('couples')">
+          <h3 style="color:var(--rose)">درج «بين اتنين»</h3>
+          <p>٢ لاعبين (مخطوبين، أزواج، أو أنتيمين) — هل هتتوقّعوا اختيارات بعض؟</p>
+        </button>
+        <button class="mode-tab ${game.mode==='besties'?'sel-g':''}" onclick="setPlayMode('besties')">
+          <h3 style="color:var(--twilight)">درج «قعدة صحاب»</h3>
+          <p>٢–٦ لاعبين (قعدة بنات وشلّة) — صوّتوا سرّاً وشوفوا مين على نفس الموجة!</p>
+        </button>
+      </div>
+      ${game.mode === 'besties' ? `
+      <div style="margin-bottom:14px;max-width:220px;">
+        <label style="font-size:12px;font-weight:800;color:var(--plum);display:block;margin-bottom:4px">عدد اللاعبين على الترابيزة</label>
+        <select id="pCountSel" onchange="changePlayerCount(Number(this.value))" style="width:100%;padding:9px 12px;border-radius:12px;border:1px solid rgba(92,61,99,.28);font-family:inherit;font-size:14px">
+          ${[2,3,4,5,6].map(n=>`<option value="${n}" ${game.count===n?'selected':''}>${AR_NUM(n)} لاعبين</option>`).join('')}
+        </select>
+      </div>` : ''}
+      <div class="names-row">${namesInputs}</div>
+      <div style="text-align:center">
+        <button class="btn-primary" id="startPlayBtn" onclick="startLiveGame()">ابدأ اختبار الانسجام (٥ جولات) ✦</button>
+      </div>
+    `;
+    return;
+  }
+
+  const meterPct = Math.min(100, (game.score / 10) * 100);
+  const meterBar = `
+    <div class="meter-bar-wrap">
+      <div class="meter-top">
+        <span>الجولة ${AR_NUM(Math.min(5, game.round+1))} / ٥ • ${game.mode==='couples'?'بين اتنين':'قعدة صحاب'}</span>
+        <span id="meterScoreLbl">مقياس الموجة: ${AR_NUM(game.score)} / ١٠</span>
+      </div>
+      <div class="meter-track"><div class="meter-fill" style="width:${meterPct}%"></div></div>
+    </div>
+  `;
+
+  if (game.step === 'pick') {
+    const card = game.deck[game.round];
+    const who = game.players[game.pickerIdx];
+    const roleHint = (game.mode === 'couples' && game.pickerIdx === 1)
+      ? `يا <b>${who}</b>: تتوقّع <b>${game.players[0]}</b> اختار إيه؟`
+      : `دورك يا <b>${who}</b> — اختار سرّاً!`;
+    el.innerHTML = meterBar + `
+      <div style="background:var(--lav-soft);border-radius:10px;padding:8px 14px;font-size:13.5px;margin-bottom:14px;color:var(--midnight);">${roleHint}</div>
+      <div class="play-card">
+        <div>
+          <span style="font-size:11.5px;font-weight:800;color:var(--plum)">${card.catLabel} • ${card.id}</span>
+          <div class="play-q-title">${card.title}</div>
+          <div class="play-q-prompt">${card.prompt}</div>
+          <div class="play-opts">
+            ${['أ','ب','ج'].map(k => `
+              <button class="po-btn" data-choice="${k}" onclick="submitPick('${k}')">
+                <span class="po-k">${k}</span>
+                <span>${card.opts[k]}</span>
+              </button>`).join('')}
+          </div>
+        </div>
+        <div class="play-art"><img src="${card.art}" alt="${card.title}"></div>
+      </div>
+    `;
+    return;
+  }
+
+  if (game.step === 'privacy') {
+    const nextWho = game.players[game.pickerIdx];
+    el.innerHTML = meterBar + `
+      <div class="privacy-box">
+        <h3>🔒 اختيارك اتسجّل سرّاً!</h3>
+        <p style="font-size:15px;color:var(--lav-soft);margin-bottom:20px">سلّم الموبايل لـ <b style="color:#fff">${nextWho}</b> ومن غير غشّ!</p>
+        <button class="btn-primary" id="continueTurnBtn" onclick="continueAfterPrivacy()">أنا ${nextWho} — جاهز أختار</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (game.step === 'reveal') {
+    const card = game.deck[game.round];
+    const last = game.history[game.history.length - 1];
+    const chips = game.players.map((nm, i) => `
+      <div class="rev-chip">
+        <div style="font-size:12px;color:var(--lav-soft);font-weight:700">${nm}</div>
+        <div class="rc-let">${last.picks[i]}</div>
+        <div style="font-size:11px;color:var(--gold)">${card.opts[last.picks[i]]}</div>
+      </div>
+    `).join('');
+    el.innerHTML = meterBar + `
+      <div class="rev-banner ${last.pts>0?'rev-hit':'rev-miss'}">${last.msg}</div>
+      <div style="text-align:center;font-family:'Amiri',serif;font-size:22px;color:var(--midnight)">${card.title}</div>
+      <div class="reveal-grid">${chips}</div>
+      <div style="text-align:center;margin-top:10px">
+        <button class="btn-primary" id="nextRoundBtn" onclick="nextRound()">
+          ${game.round < 4 ? 'الجولة اللي بعدها ◀' : 'اعرض نتيجة الانسجام النهائية ✦'}
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  if (game.step === 'summary') {
+    const pct = Math.round((game.score / 10) * 100);
+    const rank = WAVE_TITLES.find(w => game.score >= w.lo && game.score <= w.hi) || WAVE_TITLES[0];
+    const rows = game.history.map((h, i) => `
+      <div class="sum-row">
+        <span><b>${AR_NUM(i+1)}. ${h.title}</b></span>
+        <span style="font-weight:800;color:${h.pts>0?'#1D5C37':'#7A3352'}">${h.pts>0?'+'+AR_NUM(h.pts)+' تطابق':'موجتين مختلفتين'}</span>
+      </div>
+    `).join('');
+    el.innerHTML = meterBar + `
+      <div style="text-align:center;padding:10px 0">
+        <div style="font-size:13px;font-weight:800;color:var(--plum)">نسبة الانسجام النهائية</div>
+        <div id="syncPctVal" style="font-family:'Amiri',serif;font-size:58px;font-weight:700;color:var(--midnight);line-height:1">${AR_NUM(pct)}%</div>
+        <div id="waveTitleBadge" style="display:inline-block;background:var(--midnight);color:var(--gold);padding:8px 22px;border-radius:99px;font-size:18px;font-weight:800;margin:8px 0">${rank.title}</div>
+        <p style="font-size:14.5px;color:#5A4B66;max-width:520px;margin:6px auto 16px">${rank.desc}</p>
+      </div>
+      <div class="summary-list">${rows}</div>
+      <div style="text-align:center;margin-top:16px">
+        <button class="btn-primary" onclick="resetPlaySetup()">العب جولة جديدة ✦</button>
+      </div>
+    `;
+  }
+}
+
+function setPlayMode(m) {
+  game.mode = m;
+  game.count = m === 'couples' ? 2 : Math.max(3, game.count);
+  if (m === 'couples') game.players = ['أحمد', 'شريكتي'];
+  else game.players = ['نور', 'سلمى', 'مريم', 'هنا', 'ريم', 'ليلى'].slice(0, game.count);
+  renderPlay();
+}
+function changePlayerCount(n) {
+  game.count = n;
+  const defaults = ['نور', 'سلمى', 'مريم', 'هنا', 'ريم', 'ليلى'];
+  game.players = Array.from({length: n}, (_, i) => game.players[i] || defaults[i]);
+  renderPlay();
+}
+function startLiveGame() {
+  game.players = Array.from({length: game.count}, (_, i) => {
+    const inp = document.getElementById('pname_' + i);
+    return (inp && inp.value.trim()) ? inp.value.trim() : ('لاعب ' + AR_NUM(i+1));
+  });
+  const cat = game.mode === 'couples' ? 'sync_c' : 'sync_g';
+  game.deck = shuffle(CARDS.filter(c => c.cat === cat)).slice(0, 5);
+  game.round = 0; game.pickerIdx = 0; game.picks = {}; game.score = 0; game.history = [];
+  game.step = 'pick';
+  renderPlay();
+}
+function submitPick(choice) {
+  game.picks[game.pickerIdx] = choice;
+  if (game.pickerIdx < game.count - 1) {
+    game.pickerIdx += 1;
+    game.step = 'privacy';
+  } else {
+    const vals = Object.values(game.picks);
+    const counts = {};
+    vals.forEach(v => counts[v] = (counts[v]||0) + 1);
+    const top = Math.max(...Object.values(counts));
+    let pts = 0, msg = 'إشارتين مختلفتين — حلوة عشان تتعرّفوا على بعض أكتر!';
+    if (top === game.count) {
+      pts = 2;
+      msg = 'على نفس الموجة بالملّي! +٢ نقطة على مقياس الموجة ✦';
+    } else if (top >= Math.ceil(game.count * 0.6)) {
+      pts = 1;
+      msg = 'أغلبية على نفس الموجة! +١ نقطة على مقياس الموجة';
+    }
+    game.score = Math.min(10, game.score + pts);
+    game.history.push({
+      title: game.deck[game.round].title,
+      picks: {...game.picks},
+      pts, msg
+    });
+    game.step = 'reveal';
+  }
+  renderPlay();
+}
+function continueAfterPrivacy() {
+  game.step = 'pick';
+  renderPlay();
+}
+function nextRound() {
+  if (game.round < 4) {
+    game.round += 1; game.pickerIdx = 0; game.picks = {}; game.step = 'pick';
+  } else {
+    game.step = 'summary';
+  }
+  renderPlay();
+}
+function resetPlaySetup() {
+  game.step = 'setup';
+  renderPlay();
+}
+
+game.players = ['طرف ١', 'طرف ٢'];
+renderPlay();
+</script>
+</body>
+</html>
