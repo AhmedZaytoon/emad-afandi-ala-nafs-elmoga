@@ -92,10 +92,13 @@ button{font-family:inherit;cursor:pointer}
   transform:rotateX(10deg) rotateY(-14deg);transition:transform .85s cubic-bezier(.22,.85,.32,1);
 }
 .twin-box.rotated{transform:rotateX(16deg) rotateY(22deg)}
-.twin-box.open-right .drawer-couples{transform:translateX(126px) translateZ(8px)}
-.twin-box.open-left .drawer-besties{transform:translateX(-126px) translateZ(8px)}
-.twin-box.open-both .drawer-couples{transform:translateX(118px) translateZ(8px)}
-.twin-box.open-both .drawer-besties{transform:translateX(-118px) translateZ(8px)}
+.twin-box.open-right{transform:scale(0.92) rotateX(10deg) rotateY(-6deg)}
+.twin-box.open-left{transform:scale(0.92) rotateX(10deg) rotateY(6deg)}
+.twin-box.open-both{transform:scale(0.82) rotateX(12deg) rotateY(0deg)}
+.twin-box.open-right .drawer-couples{transform:translateX(142px) translateZ(10px)}
+.twin-box.open-left .drawer-besties{transform:translateX(-142px) translateZ(10px)}
+.twin-box.open-both .drawer-couples{transform:translateX(142px) translateZ(10px)}
+.twin-box.open-both .drawer-besties{transform:translateX(-142px) translateZ(10px)}
 
 .box-sleeve{
   position:absolute;inset:0;border-radius:10px;overflow:hidden;z-index:5;
